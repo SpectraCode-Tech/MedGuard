@@ -121,21 +121,34 @@ AUTH_USER_MODEL = "accounts.User"
 
 import os
 
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django_cockroachdb',
-        'NAME': 'defaultdb',
-        'USER': 'dimeji',
-        'PASSWORD': 'n9KIyFwbeOeAYSQAf7PCeQ',
-        'HOST': 'sentinel-25306.j77.aws-eu-central-1.cockroachlabs.cloud',
-        'PORT': '26257',
-        'OPTIONS': {
-            'sslmode': 'verify-full',
-            'sslrootcert': os.path.join(BASE_DIR, 'root.crt'), 
-            'options': '--cluster=sentinel-25306', 
-        },
-    }
+    'default': dj_database_url.config(
+        default=os.environ.get('DATABASE_URL'),
+        ssl_require=False
+    )
 }
+
+DATABASES['default']['OPTIONS'] = {
+    'sslmode': 'allow',
+}
+
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django_cockroachdb',
+#         'NAME': 'defaultdb',
+#         'USER': 'dimeji',
+#         'PASSWORD': 'n9KIyFwbeOeAYSQAf7PCeQ',
+#         'HOST': 'sentinel-25306.j77.aws-eu-central-1.cockroachlabs.cloud',
+#         'PORT': '26257',
+#         'OPTIONS': {
+#             'sslmode': 'verify-full',
+#             'sslrootcert': os.path.join(BASE_DIR, 'root.crt'), 
+#             'options': '--cluster=sentinel-25306', 
+#         },
+#     }
+# }
 
 
 
